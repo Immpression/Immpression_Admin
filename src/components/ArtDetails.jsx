@@ -139,7 +139,9 @@ export default function ArtDetails() {
               <h1 className="artd-title">{art.name}</h1>
               <p className="artd-artist">by {art.artistName}</p>
               <div className="artd-price-row">
-                <span className="artd-price">${fmt(art.price)}</span>
+                <span className="artd-price">
+                  {art.fulfillmentType === "portfolio" ? "Not for Sale" : `$${fmt(art.price)}`}
+                </span>
                 <span className={`artd-status artd-status--${stage}`}>{stageLabel}</span>
               </div>
             </div>
